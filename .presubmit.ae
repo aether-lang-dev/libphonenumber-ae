@@ -12,6 +12,10 @@ import bldr
 
 aeb(cap) {
     bldr.build() {
+        // The release pins (VERSION, aether.toml) agree. Check mode only: it
+        // reads and compares, writes nothing. Never run set mode from here.
+        dep("release/.version.ae")
+
         // The engine and its two gates.
         dep("core_tests/.tests.ae")   // pure-Aether engine behaviour
         dep("core_tests/.abi.ae")     // C-over-dlopen ABI conformance

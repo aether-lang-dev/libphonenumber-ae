@@ -80,6 +80,10 @@ consumer; `docs/conformance.md` lists the 18 checks every binding runs.
 - **aeb's exit status is unreliable** re: a leaf's PASS/FAIL. Read
   `target/.aeb/logs/<label>.log` for the actual verdict. Never run two top-level
   `aeb` invocations concurrently (they clobber `target/`).
+- **`aeb --help` is not a help flag.** aeb treats it as a build request and runs
+  the WHOLE node graph (`make -j12` over every binding). Read `../aeb/README.md`
+  instead. (The exit-status caveat above has one observed exception: a failing
+  `aeb release/.version.ae` does exit 1, which `release/publish.sh` relies on.)
 
 ## Metadata row format (core/metadata.ae)
 
@@ -99,7 +103,8 @@ aeb core/.build.ae          just the core -> target/build/core/lib/libphonenumbe
 aeb core_tests/.tests.ae    core behaviour (pure Aether)
 aeb core_tests/.abi.ae      C ABI over dlopen (the gate the bindings trust)
 aeb <lang>/.tests.ae        one binding
-aeb .presubmit.ae           everything
+aeb .presubmit.ae           everything (incl. the release-pin check)
+aeb release/.version.ae     release pins (VERSION, aether.toml) agree; LPN_RELEASE_SET=vX.Y.Z rewrites them
 ```
 
 Each binding's `.tests.ae` deps `core/.build.ae`, resolves the `shared_lib`
@@ -118,3 +123,12 @@ data or leadingDigits routing is the natural next step and needs no new input.
 `../servirtium-vcr` (the one-core-many-bindings layout this copies),
 `../datastar-aether` (the seed and the eventual consumer — its
 `harness/components/phone/` was the ~10-country starting point).
+
+## Toolchain and release pins
+
+Two pin files, two jobs. `ci/versions.env` pins the **toolchain** (ae 0.841.0 +
+aeb v0.334 as of 2026-10-23; `bootstrap.sh` sources it, `README.md`'s get.sh
+line repeats it — keep them matched, and record what you verified in its history
+comments). `VERSION` pins the **release** (`vX.Y.Z`); `release/.version.ae`
+checks or rewrites every file that spells it, and `release/publish.sh` gates on
+the check. See `release/README.md`, "Cut a GitHub release".

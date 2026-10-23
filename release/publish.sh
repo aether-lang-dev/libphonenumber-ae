@@ -47,6 +47,7 @@ GH_FLAGS+=(--target "$TARGET")
 
 command -v gh >/dev/null 2>&1 || die "gh (GitHub CLI) not on PATH — install it and \`gh auth login\`"
 gh auth status >/dev/null 2>&1 || die "not authenticated — run \`gh auth login\`"
+( cd "$ROOT" && LPN_RELEASE_TAG="$TAG" aeb release/.version.ae ) || die "release pins disagree with $TAG — prepare them with: LPN_RELEASE_SET=$TAG aeb release/.version.ae (then commit)"
 
 if [ "$NO_BUILD" = "0" ]; then
   say "building the core matrix for $TAG"

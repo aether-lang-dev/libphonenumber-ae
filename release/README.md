@@ -44,6 +44,40 @@ release/publish.sh v1.2.3 --no-build    # attach whatever is already in release/
 every artifact, its `.sha256`, and `SHA256SUMS.txt`. It uses your existing `gh`
 auth — **nothing in GitHub Settings, no Actions, no secrets.**
 
+## Cut a GitHub release
+
+The release version has one source of truth, the repo-root `VERSION` file
+(`vX.Y.Z`); `release/build.sh` names the assets from it and
+`core/.getFromGitHubReleases.ae` fetches by it. The few other files that spell
+it (`aether.toml`'s `version = "X.Y.Z"`) are pinned to it by `release/.version.ae`,
+an aeb node ported from selenium's `release/.version.ae`:
+
+```sh
+aeb release/.version.ae                            # check every pin against VERSION
+LPN_RELEASE_TAG=v0.1.5 aeb release/.version.ae     # check every pin against a tag
+LPN_RELEASE_SET=v0.1.5 aeb release/.version.ae     # prepare a release: rewrite every pin
+```
+
+Set mode is all-or-nothing: every pin is found and counted before any file is
+written, and a tag that is not `vX.Y.Z` is rejected. **Never add this node to a
+target set in set mode** — it rewrites tracked files. Check mode writes nothing,
+which is why `.presubmit.ae` deps it. To release:
+
+```sh
+LPN_RELEASE_SET=v0.1.5 aeb release/.version.ae
+aeb release/.version.ae
+# Stage the pin changes shown by git diff, then:
+git commit -m '[release] prepare v0.1.5'
+git push origin reboot
+release/publish.sh v0.1.5          # gates on LPN_RELEASE_TAG=v0.1.5 aeb release/.version.ae
+```
+
+`publish.sh` refuses a tag the pins disagree with and names the `LPN_RELEASE_SET`
+command to fix it. Add a row to the node's `PINS[]` table when a new file starts
+quoting the current release version (a binding that fetches the core by tag, a
+doc that says "requires core vX.Y.Z"); history ("v0.1.2 shipped ...") is never
+pinned, so it is never rewritten.
+
 ## Why build-here
 
 The build is deterministic and platform-agnostic (zig cross-compiles the exact
