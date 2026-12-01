@@ -11,7 +11,7 @@ import bldr
 import bldr (dep)
 import std.os
 
-aeb(cap) {
+aeb(cap, os) {
     bldr.build() {
         dep("core/.gen.ae")
         root = _get("root")

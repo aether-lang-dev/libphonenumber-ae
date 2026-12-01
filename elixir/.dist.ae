@@ -15,7 +15,7 @@ import bldr
 import std.os
 import bldr (dep, _get)
 
-aeb(cap) {
+aeb(cap, os) {
     bldr.build() {
         // No mix, no hex.build, no package. Skip loudly rather than fail the DAG
         // when the toolchain is absent — same contract as elixir/.tests.ae.

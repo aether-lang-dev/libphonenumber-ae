@@ -18,7 +18,7 @@ import bldr
 import std.os
 import bldr (dep, dep_artifact, _get)
 
-aeb(cap) {
+aeb(cap, os) {
     bldr.build() {
         dep("core/.build.ae")
         lib = dep_artifact("core/.build.ae", "shared_lib")

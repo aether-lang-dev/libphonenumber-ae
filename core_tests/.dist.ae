@@ -7,7 +7,7 @@
 import bldr
 import bldr (dep)
 import std.os
-aeb(cap) {
+aeb(cap, os) {
     bldr.build() {
         // Order after the artifact producers: the gate checks what they wrote.
         dep("java/.jar.ae")

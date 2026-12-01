@@ -20,7 +20,7 @@ import bldr
 import bldr (dep, _get)
 import std.os
 
-aeb(cap) {
+aeb(cap, os) {
     bldr.build() {
         dep("core/.build.ae")
         root = _get("root")

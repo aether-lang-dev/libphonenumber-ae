@@ -21,7 +21,7 @@ import std.os
 import bldr (dep, dep_artifact, _get)
 import java (jar_name, from_classes, native_resource, release)
 
-aeb(cap) {
+aeb(cap, os) {
     bldr.build() {
         dep("core/.build.ae")
         dep("java/.build.ae")

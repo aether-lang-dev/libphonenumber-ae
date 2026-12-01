@@ -19,7 +19,7 @@ import bldr
 import std.os
 import bldr (dep, dep_artifact, _get)
 
-aeb(cap) {
+aeb(cap, os) {
     bldr.build() {
         // A tarball with no compiled app is not a distribution. If the Erlang
         // toolchain is absent the app cannot have been built, so skip loudly —
