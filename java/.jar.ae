@@ -18,8 +18,6 @@
 import bldr
 import java
 import std.os
-import bldr (dep, dep_artifact, _get)
-import java (jar_name, from_classes, native_resource, release)
 
 aeb(cap, os) {
     bldr.build() {

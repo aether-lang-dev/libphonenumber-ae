@@ -11,7 +11,6 @@
 // On THIS box dotnet is not installed, so it skips.
 import bldr
 import std.os
-import bldr (dep, dep_artifact, _get)
 
 aeb(cap, os) {
     bldr.build() {

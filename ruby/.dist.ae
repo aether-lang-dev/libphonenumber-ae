@@ -20,9 +20,6 @@
 import bldr
 import ruby
 import copy
-import bldr (dep, dep_artifact)
-import ruby (build)
-import copy (from, to)
 
 aeb(cap) {
     bldr.build() {

@@ -15,8 +15,6 @@
 import bldr
 import javascript
 import copy
-import bldr (dep, dep_artifact)
-import copy (from, to)
 
 aeb(cap) {
     bldr.build() {

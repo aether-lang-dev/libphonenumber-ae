@@ -4,8 +4,6 @@
 // the core .so path the NIF dlopen's. Mirrors the selenium gleam binding.
 import bldr
 import gleam
-import bldr (dep, dep_artifact)
-import gleam (env)
 
 aeb(cap) {
     bldr.build() {

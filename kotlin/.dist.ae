@@ -16,7 +16,6 @@
 // "Kotlin can build this". KOTLIN_HOME must point at a real kotlinc 2.x layout
 // (<home>/bin/kotlinc). If it is unset, SKIP LOUDLY (green, no artifact).
 import bldr
-import bldr (dep, dep_artifact, _get)
 import std.os
 import std.string
 

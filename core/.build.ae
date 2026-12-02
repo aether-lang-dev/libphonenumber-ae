@@ -43,8 +43,6 @@ import bldr
 import aether
 import std.os
 import std.string
-import bldr (_get)
-import aether (source, extra_source, output, size, stem, target, caps)
 
 aeb(cap, os) {
     bldr.build() {

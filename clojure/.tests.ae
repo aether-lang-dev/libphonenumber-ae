@@ -6,8 +6,6 @@
 // clojure binding.
 import bldr
 import clojure
-import bldr (dep, dep_artifact)
-import clojure (main_ns, env, skip_below_jdk, jvm_flag)
 
 aeb(cap) {
     bldr.build() {

@@ -5,8 +5,6 @@
 // Mirrors the selenium nim binding.
 import bldr
 import nim
-import bldr (dep, dep_artifact, env)
-import nim (test_file, nim_flag)
 
 aeb(cap) {
     bldr.build() {

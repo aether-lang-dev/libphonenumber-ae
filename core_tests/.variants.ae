@@ -5,7 +5,6 @@
 // dir-keyed 'shared_lib' artifact and race on target/build/core/lib.
 import bldr
 import std.os
-import bldr (dep, _get)
 aeb(cap, os) {
     bldr.build() {
         dep("core/.build.ae")   // ensures the core modules are compiled/cached

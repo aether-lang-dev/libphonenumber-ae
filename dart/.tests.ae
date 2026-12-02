@@ -6,8 +6,6 @@
 // Mirrors the selenium binding's proven pattern.
 import bldr
 import dart
-import bldr (dep, dep_artifact)
-import dart (env, pub_get_first, offline, test_path, test_flag)
 
 aeb(cap) {
     bldr.build() {

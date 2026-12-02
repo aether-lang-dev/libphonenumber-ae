@@ -3,8 +3,6 @@
 // the SUnit suite; env() exports the core .so path the FFI binding dlopen's.
 import bldr
 import pharo
-import bldr (dep, dep_artifact)
-import pharo (baseline, tonel_dir, suite, env)
 
 aeb(cap) {
     bldr.build() {

@@ -13,7 +13,6 @@
 // build, so a missing toolchain is a first-class SKIP: return 0, no artifact.
 import bldr
 import std.os
-import bldr (dep, _get)
 
 aeb(cap, os) {
     bldr.build() {

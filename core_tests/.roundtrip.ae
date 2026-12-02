@@ -4,7 +4,6 @@
 // all ~250 territories, not just the sampled parity cases.
 
 import bldr
-import bldr (dep)
 import std.os
 
 aeb(cap, os) {

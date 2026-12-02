@@ -5,7 +5,6 @@
 // artifacts are present. Verifies existence, non-emptiness, and that the fat jar
 // actually bundles the core (native/libphonenumber_ae.so). See dist_smoke.sh.
 import bldr
-import bldr (dep)
 import std.os
 aeb(cap, os) {
     bldr.build() {

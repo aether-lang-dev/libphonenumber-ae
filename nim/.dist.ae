@@ -16,7 +16,6 @@
 // One .so per package => current-OS-only (this box's platform), same tradeoff
 // as the fat jar.
 import bldr
-import bldr (dep, dep_artifact, _get)
 import std.os
 
 aeb(cap, os) {

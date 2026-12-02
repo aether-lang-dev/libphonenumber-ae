@@ -1,6 +1,5 @@
 // ShortNumberInfo core gate.
 import bldr
-import bldr (dep)
 import std.os
 aeb(cap, os) {
     bldr.build() {

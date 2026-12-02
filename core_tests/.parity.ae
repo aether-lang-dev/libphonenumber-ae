@@ -4,7 +4,6 @@
 // the gate tracks fidelity honestly without pretending we are byte-identical.
 
 import bldr
-import bldr (dep)
 import std.os
 
 aeb(cap, os) {

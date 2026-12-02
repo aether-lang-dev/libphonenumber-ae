@@ -17,7 +17,6 @@
 // We still dep core/.build.ae to mirror the exemplar's shape and keep dist
 // ordering consistent; the .so is not vendored into this jar.
 import bldr
-import bldr (dep, _get)
 import std.os
 
 aeb(cap, os) {

@@ -7,7 +7,6 @@
 // exist only if something staged them, so a fresh checkout failed to link.
 import bldr
 import zig
-import bldr (dep, dep_artifact, env)
 
 aeb(cap) {
     bldr.build() {

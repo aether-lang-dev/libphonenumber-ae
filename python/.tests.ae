@@ -8,8 +8,6 @@
 // Mirrors the selenium/ python binding's proven pattern.
 import bldr
 import python
-import bldr (dep, dep_artifact, _get)
-import python (pip, install, pytest, env, prereq)
 
 aeb(cap) {
     bldr.build() {

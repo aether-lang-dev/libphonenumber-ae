@@ -13,7 +13,6 @@
 // so a consumer points LIBPHONENUMBER_AE_LIB at the vendored native/ copy.
 // One .so per package => current-OS-only.
 import bldr
-import bldr (dep, dep_artifact, _get)
 import std.os
 
 aeb(cap, os) {

@@ -21,9 +21,7 @@
 
 import bldr
 import aether
-import aether (source, extra_source, output, caps)
 import std.os
-import bldr (_get)
 
 aeb(cap, os) {
     bldr.build() {

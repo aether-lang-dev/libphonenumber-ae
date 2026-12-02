@@ -7,8 +7,6 @@
 //                            selenium binding's proven pattern.
 import bldr
 import rust
-import bldr (dep, dep_artifact)
-import rust (extra, env)
 
 aeb(cap) {
     bldr.build() {

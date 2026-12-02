@@ -13,7 +13,6 @@
 // One .so per package => current-OS-only, same tradeoff as the fat jar. tar
 // needs no missing toolchain, so this node never has to skip.
 import bldr
-import bldr (dep, dep_artifact, _get)
 import std.os
 
 aeb(cap, os) {

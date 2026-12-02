@@ -12,7 +12,6 @@
 // libphonenumber_ae.so was built and every .so consumer failed.
 import bldr
 import std.os
-import bldr (_get)
 aeb(cap, os) {
     bldr.build() {
         root = _get("root")

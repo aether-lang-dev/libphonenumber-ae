@@ -4,8 +4,6 @@
 // selenium elixir binding.
 import bldr
 import elixir
-import bldr (dep, dep_artifact)
-import elixir (env)
 
 aeb(cap) {
     bldr.build() {

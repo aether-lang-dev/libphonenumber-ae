@@ -4,8 +4,6 @@
 // extension dlopen's (LIBPHONENUMBER_AE_LIB). Mirrors the selenium lua binding.
 import bldr
 import lua
-import bldr (dep, dep_artifact)
-import lua (env, c_source, ext_output, host_source, test_file)
 
 aeb(cap) {
     bldr.build() {

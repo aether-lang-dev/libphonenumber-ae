@@ -5,8 +5,6 @@
 // selenium erlang binding.
 import bldr
 import erlang
-import bldr (dep, dep_artifact)
-import erlang (env, test_source, run_main, pa)
 
 aeb(cap) {
     bldr.build() {

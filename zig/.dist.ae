@@ -13,7 +13,6 @@
 // current-box .so makes this a self-contained, ready-to-run package (same
 // spirit as the fat jar). One .so per package => current-OS-only.
 import bldr
-import bldr (dep, dep_artifact, _get)
 import std.os
 
 aeb(cap, os) {

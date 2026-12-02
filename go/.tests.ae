@@ -16,7 +16,6 @@
 import bldr
 import std.os
 import go
-import go (env_var)
 
 aeb(cap, os) {
     bldr.build() {

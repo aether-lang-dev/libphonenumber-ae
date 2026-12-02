@@ -10,8 +10,6 @@
 // missing is filed as an aeb ask (see ../aeb/asks/).
 import bldr
 import ruby
-import bldr (dep, dep_artifact)
-import ruby (install, rspec, rspec_arg, env)
 
 aeb(cap) {
     bldr.build() {

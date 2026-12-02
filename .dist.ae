@@ -10,7 +10,6 @@
 // Toolchain-absent bindings' dist nodes SKIP loudly (exit 0, no artifact), same
 // as their test nodes; the smoke gate only asserts artifacts that were produced.
 import bldr
-import bldr (dep)
 aeb(cap) {
     bldr.build() {
         // JVM: the fat jar (engine .so bundled at /native/).

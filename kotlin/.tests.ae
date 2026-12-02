@@ -6,8 +6,6 @@
 // KOTLIN_HOME. Mirrors the selenium kotlin binding.
 import bldr
 import kotlin
-import bldr (dep, dep_artifact)
-import kotlin (source_layout, env, skip_below_jdk, jvm_args)
 
 aeb(cap) {
     bldr.build() {
