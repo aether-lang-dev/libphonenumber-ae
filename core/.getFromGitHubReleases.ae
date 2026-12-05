@@ -20,7 +20,7 @@
 // the graph, so a binding gets the prebuilt core with one --overrideDep flag.)
 //
 // PURE Aether stdlib, NO shell-out: http.client (download, following GitHub's
-// CDN redirect), cryptography.sha256_file (verify), fs.* (cache + stage),
+// CDN redirect), cryptography.sha256_hex over fs.read_bytes (verify), fs.* (cache + stage),
 // os.getenv/os.platform/os.arch (locate + release-asset name). No shelled
 // curl/wget/sha256sum/mkdir/cp, and no `uname -m` — os.arch() (aether #2051,
 // 0.681+) supplies the CPU-arch token at compile time (and reports the TARGET
@@ -40,6 +40,15 @@ import std.cryptography
 // dir), read at build time so the tag lives in ONE place — release/build.sh
 // stamps the same file's tag into the asset names it publishes, so fetch and
 // publish can't drift.
+// SHA-256 hex of a file ("" if unreadable). std.cryptography has no sha256_file
+// since Aether 0.967.0: read the bytes, then hash them.
+_sha256_file(path: string) -> string {
+    data, rerr = fs.read_bytes(path)
+    if string.length(rerr) > 0 { return "" }
+    h, _he = cryptography.sha256_hex(data)
+    return h
+}
+
 _tag(srcdir: string) -> string {
     v, err = fs.read(string.concat(srcdir, "/../VERSION"))
     if string.length(err) > 0 { return "" }
@@ -82,7 +91,7 @@ aeb(cap, os, fs, client) {
         if fs.exists(cached) == 1 {
             if string.length(want) == 0 { need = 0 }
             else {
-                have_hex, _he = cryptography.sha256_file(cached)
+                have_hex = _sha256_file(cached)
                 if have_hex == want { need = 0 }
             }
         }
@@ -94,7 +103,7 @@ aeb(cap, os, fs, client) {
             // view spans the whole binary-safe body (blen bytes).
             _w = fs.write_binary(cached, string.bytes(body))
             if string.length(want) > 0 {
-                got, _ge = cryptography.sha256_file(cached)
+                got = _sha256_file(cached)
                 if got != want {
                     bldr.fail(builder_context(), string.concat("checksum mismatch for ", asset))
                 }

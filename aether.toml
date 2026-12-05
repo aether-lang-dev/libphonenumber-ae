@@ -1,6 +1,6 @@
 # What an Aether-SOURCE consumer gets from
 #   ae add github.com/aether-lang-dev/libphonenumber-ae
-# (ae >= 0.691.0, which resolves [dependencies] onto the module search path —
+# (ae >= 0.691.0, which resolves dependencies onto the module search path —
 # no --lib, no path knowledge on the consumer's side). This is the pure-Aether
 # consumption path: the consumer `import core.phonenumber` and compiles the .ae
 # graph in-process. It is DISTINCT from the FFI path — the language bindings
