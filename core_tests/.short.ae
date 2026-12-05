@@ -2,7 +2,7 @@
 import bldr
 import bldr (dep)
 import std.os
-aeb(cap) {
+aeb(cap, os) {
     bldr.build() {
         dep("core/.build.ae")   // generates the metadata tables this gate compiles against
         root = _get("root")

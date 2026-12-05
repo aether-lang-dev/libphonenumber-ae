@@ -15,7 +15,7 @@
 import bldr
 import std.os
 
-aeb(cap) {
+aeb(cap, os) {
     bldr.build() {
         dep("core/.build.ae")
         dep("java/aether/.build.ae")

@@ -25,7 +25,7 @@ import std.os
 import bldr (_get)
 import aether (source, extra_source, output, caps)
 
-aeb(cap) {
+aeb(cap, os) {
     bldr.build() {
         root = _get("root")
         rc0 = os.system("cd \"${root}\" && core/gen/generate_metadata.sh en")
