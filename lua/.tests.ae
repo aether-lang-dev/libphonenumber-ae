@@ -27,14 +27,14 @@ aeb(cap, os) {
         // A C compiler is required to build the extension at all.
         cc = os.system("command -v cc >/dev/null 2>&1")
         if cc != 0 {
-            println("lua: SKIPPED — no C compiler (cc not on PATH)")
+            bldr.skip("no C compiler (cc not on PATH)")
             return 0
         }
 
         // Lua 5.4 development headers are required to compile the extension.
         havehdr = os.system("pkg-config --exists lua5.4 2>/dev/null || pkg-config --exists lua-5.4 2>/dev/null || test -f /usr/include/lua5.4/lua.h")
         if havehdr != 0 {
-            println("lua: SKIPPED — Lua 5.4 headers not found (install liblua5.4-dev)")
+            bldr.skip("Lua 5.4 headers not found (install liblua5.4-dev)")
             return 0
         }
 
@@ -58,7 +58,7 @@ aeb(cap, os) {
         if have54 != 0 {
             build_host = os.system("cd \"${root}/lua\" && CF=\"$(pkg-config --cflags lua5.4 2>/dev/null || pkg-config --cflags lua-5.4 2>/dev/null || echo -I/usr/include/lua5.4)\" && cc -O2 $CF host/lua54.c -o lua54 -llua5.4 -lm -ldl")
             if build_host != 0 {
-                println("lua: SKIPPED — no lua5.4 interpreter and could not build the bundled 5.4 host (liblua5.4 missing?)")
+                bldr.skip("no lua5.4 interpreter and could not build the bundled 5.4 host (liblua5.4 missing?)")
                 return 0
             }
             runner = "./lua54"

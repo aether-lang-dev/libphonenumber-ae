@@ -27,7 +27,7 @@ aeb(cap, os) {
 
         kh = os.getenv("KOTLIN_HOME")
         if string.length(kh) == 0 {
-            println("kotlin: SKIPPED — set KOTLIN_HOME to a kotlinc 2.x install")
+            bldr.skip("set KOTLIN_HOME to a kotlinc 2.x install")
             return 0
         }
 
