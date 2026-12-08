@@ -28,7 +28,7 @@ aeb(cap, os) {
         // Skip honestly rather than fail the DAG when the toolchain is absent.
         have = os.system("command -v cargo >/dev/null 2>&1")
         if have != 0 {
-            println("rust dist: SKIPPED — cargo not installed (no Rust toolchain on PATH)")
+            bldr.skip("cargo not installed (no Rust toolchain on PATH)")
             return 0
         }
 

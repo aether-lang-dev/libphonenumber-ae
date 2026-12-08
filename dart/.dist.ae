@@ -29,7 +29,7 @@ aeb(cap, os) {
         // Plain tar is the only tool needed; skip loudly if even that is absent.
         have = os.system("command -v tar >/dev/null 2>&1")
         if have != 0 {
-            println("dart dist: SKIPPED — tar not installed")
+            bldr.skip("tar not installed")
             return 0
         }
 

@@ -25,7 +25,7 @@ aeb(cap, os) {
         // return 0, produce no artifact — exactly like the test node does.
         have = os.system("command -v erl >/dev/null 2>&1 && command -v erlc >/dev/null 2>&1")
         if have != 0 {
-            println("erlang dist: SKIPPED — erl not installed (no Erlang/OTP on PATH)")
+            bldr.skip("erl not installed (no Erlang/OTP on PATH)")
             return 0
         }
 
@@ -41,7 +41,7 @@ aeb(cap, os) {
         app = "${root}/erlang/_build/phonenumber_ae_nif"
         built = os.system("test -f \"${app}/priv/phonenumber_ae_nif.so\"")
         if built != 0 {
-            println("erlang dist: SKIPPED — NIF not built (erl_nif.h missing? install erlang-dev)")
+            bldr.skip("NIF not built (erl_nif.h missing? install erlang-dev)")
             return 0
         }
 

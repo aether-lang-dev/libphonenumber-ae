@@ -109,7 +109,7 @@ aeb release/.version.ae     release pins (VERSION, aether.toml) agree; LPN_RELEA
 
 Each binding's `.tests.ae` deps `core/.build.ae`, resolves the `shared_lib`
 artifact, and points **LIBPHONENUMBER_AE_LIB** at it. A binding whose toolchain
-is absent skips loudly and returns success.
+is absent calls `bldr.skip(reason)` (aeb v0.353: telemetry reads SKIPPED; `--strict-skips` fails the run) and returns success.
 
 ## Regenerating metadata
 
@@ -127,7 +127,7 @@ data or leadingDigits routing is the natural next step and needs no new input.
 ## Toolchain and release pins
 
 Two pin files, two jobs. `ci/versions.env` pins the **toolchain** (ae 0.967.0 +
-aeb v0.351 as of 2026-12-05; `bootstrap.sh` sources it, `README.md`'s get.sh
+aeb v0.353 as of 2026-12-08; `bootstrap.sh` sources it, `README.md`'s get.sh
 line repeats it — keep them matched, and record what you verified in its history
 comments). `VERSION` pins the **release** (`vX.Y.Z`); `release/.version.ae`
 checks or rewrites every file that spells it, and `release/publish.sh` gates on

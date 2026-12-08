@@ -28,12 +28,12 @@ aeb(cap, os) {
         // Skip honestly rather than fail the DAG when the toolchain is absent.
         have = os.system("command -v python3 >/dev/null 2>&1")
         if have != 0 {
-            println("python dist: SKIPPED — python3 not installed")
+            bldr.skip("python3 not installed")
             return 0
         }
         hb = os.system("python3 -c 'import build' >/dev/null 2>&1")
         if hb != 0 {
-            println("python dist: SKIPPED — python 'build' module not installed (pip install build)")
+            bldr.skip("python 'build' module not installed (pip install build)")
             return 0
         }
 

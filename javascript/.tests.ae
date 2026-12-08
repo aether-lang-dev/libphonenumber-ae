@@ -12,7 +12,7 @@ aeb(cap, os) {
         // Skip honestly rather than fail the DAG when the toolchain is absent.
         have = os.system("command -v node >/dev/null 2>&1")
         if have != 0 {
-            println("javascript: SKIPPED — node not installed (no Node on PATH)")
+            bldr.skip("node not installed (no Node on PATH)")
             return 0
         }
 
@@ -22,7 +22,7 @@ aeb(cap, os) {
         // (the shell does the test — std.os has no exists()).
         rc_i = os.system("cd \"${root}/javascript\" && { [ -d node_modules/koffi ] || npm install --no-audit --no-fund; }")
         if rc_i != 0 {
-            println("javascript: SKIPPED — npm install failed (koffi needed; network?)")
+            bldr.skip("npm install failed (koffi needed; network?)")
             return 0
         }
 

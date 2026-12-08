@@ -20,7 +20,7 @@ aeb(cap, os) {
         // when the toolchain is absent — same contract as elixir/.tests.ae.
         have = os.system("command -v elixir >/dev/null 2>&1 && command -v mix >/dev/null 2>&1")
         if have != 0 {
-            println("elixir dist: SKIPPED — elixir not installed (no Elixir/Mix on PATH)")
+            bldr.skip("elixir not installed (no Elixir/Mix on PATH)")
             return 0
         }
 
@@ -28,7 +28,7 @@ aeb(cap, os) {
         // cannot build a Hex package. Probe honestly before committing to a build.
         hex = os.system("command -v mix >/dev/null 2>&1 && mix help hex.build >/dev/null 2>&1")
         if hex != 0 {
-            println("elixir dist: SKIPPED — hex not installed (mix archive.install hex)")
+            bldr.skip("hex not installed (mix archive.install hex)")
             return 0
         }
 

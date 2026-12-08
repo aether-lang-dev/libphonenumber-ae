@@ -22,7 +22,7 @@ aeb(cap, os) {
         // to skip TO (a raw tar-of-sources would not be the sdist Cabal makes).
         have = os.system("command -v cabal >/dev/null 2>&1")
         if have != 0 {
-            println("haskell dist: SKIPPED — cabal not installed")
+            bldr.skip("cabal not installed")
             return 0
         }
 
