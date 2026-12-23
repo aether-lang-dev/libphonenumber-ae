@@ -47,6 +47,7 @@ fi
 shopt -s nullglob
 for f in "$DIST"/kotlin-phonenumber-ae.jar "$DIST"/groovy-phonenumber-ae.jar \
          "$DIST"/clojure-phonenumber-ae.jar; do
+  [ -e "$f" ] || continue   # not built (node not run, or no toolchain)
   nonempty "$f" "jvm-layer jar"
   say "$(basename "$f") OK — present, non-empty (thin, reuses the fat jar's core)"
   checked=$((checked + 1))
