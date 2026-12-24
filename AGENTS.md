@@ -126,8 +126,8 @@ data or leadingDigits routing is the natural next step and needs no new input.
 
 ## Toolchain and release pins
 
-Two pin files, two jobs. `ci/versions.env` pins the **toolchain** (ae 0.1020.0 +
-aeb v0.356 as of 2026-12-23; `bootstrap.sh` sources it, `README.md`'s get.sh
+Two pin files, two jobs. `ci/versions.env` pins the **toolchain** (ae 0.1023.0 +
+aeb v0.356 as of 2026-12-24; `bootstrap.sh` sources it, `README.md`'s get.sh
 line repeats it — keep them matched, and record what you verified in its history
 comments). `VERSION` pins the **release** (`vX.Y.Z`); `release/.version.ae`
 checks or rewrites every file that spells it, and `release/publish.sh` gates on
